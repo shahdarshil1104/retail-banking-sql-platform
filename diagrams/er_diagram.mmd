@@ -1,0 +1,16 @@
+erDiagram
+    CUSTOMERS ||--o{ CUSTOMER_ADDRESSES : has
+    CUSTOMERS ||--o{ ACCOUNTS : owns
+    ACCOUNTS ||--o{ CARDS : has
+    ACCOUNTS ||--o{ TRANSACTIONS : posts
+    MERCHANTS ||--o{ TRANSACTIONS : receives
+    TRANSACTIONS ||--o{ TRANSACTION_STATUS_HISTORY : changes
+    TRANSACTIONS ||--o{ REFUNDS : may_have
+    TRANSACTIONS ||--o{ DISPUTES : may_have
+    CUSTOMERS ||--o{ DISPUTES : opens
+    CUSTOMERS ||--o{ LOANS : borrows
+    LOANS ||--o{ LOAN_PAYMENTS : has
+    CUSTOMERS ||--o{ FRAUD_ALERTS : reviewed_for
+    CUSTOMERS ||--o{ AML_ALERTS : reviewed_for
+    TRANSACTIONS ||--o{ FRAUD_ALERTS : may_trigger
+    TRANSACTIONS ||--o{ AML_ALERTS : may_trigger

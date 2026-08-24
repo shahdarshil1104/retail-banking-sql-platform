@@ -1,0 +1,16 @@
+digraph A {
+  rankdir=LR; graph [pad=0.3, nodesep=0.5, ranksep=0.7]; node [shape=box, style="rounded", fontname="Arial"];
+  req [label="Business\nRequirements"];
+  grain [label="Grain-First\nData Model"];
+  oltp [label="Normalized OLTP\ncore | payments | lending"];
+  controls [label="Integrity + Financial Controls\nconstraints | procedures | locks"];
+  risk [label="Risk + Audit + Reconciliation"];
+  analysis [label="Advanced SQL Analytics\nCTEs | windows | joins"];
+  dimensional [label="Dimensional Analytics\nfact + dimensions"];
+  perf [label="Performance\nindexes | EXPLAIN ANALYZE"];
+  tests [label="SQL Tests + Validation"];
+  req->grain->oltp;
+  oltp->controls; oltp->risk; oltp->analysis;
+  analysis->dimensional; analysis->perf;
+  controls->tests; risk->tests; dimensional->tests;
+}

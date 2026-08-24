@@ -1,0 +1,35 @@
+digraph ER {
+  graph [rankdir=LR, bgcolor="white", pad=0.2, nodesep=0.4, ranksep=0.7];
+  node [shape=record, fontname="Arial", fontsize=10];
+  edge [fontname="Arial", fontsize=9];
+  customers [label="{core.customers|customer_id PK|customer_number UQ|kyc_status|risk_segment}"];
+  addresses [label="{core.customer_addresses|customer_address_id PK|customer_id FK|valid_from / valid_to|is_current}"];
+  accounts [label="{core.accounts|account_id PK|customer_id FK|current_balance|account_status}"];
+  cards [label="{payments.cards|card_id PK|account_id FK|card_status}"];
+  merchants [label="{payments.merchants|merchant_id PK|merchant_external_id UQ|MCC}"];
+  tx [label="{payments.transactions|transaction_id PK|account_id FK|card_id FK|merchant_id FK|amount / status|reversal_of_transaction_id FK}"];
+  hist [label="{payments.transaction_status_history|history_id PK|transaction_id FK|old_status / new_status}"];
+  refunds [label="{payments.refunds|refund_id PK|original_transaction_id FK|refund_amount}"];
+  disputes [label="{payments.disputes|dispute_id PK|transaction_id FK|customer_id FK}"];
+  loans [label="{lending.loans|loan_id PK|customer_id FK|outstanding_principal}"];
+  loanp [label="{lending.loan_payments|loan_payment_id PK|loan_id FK|due_date / status}"];
+  fraud [label="{risk.fraud_alerts|fraud_alert_id PK|customer_id FK|transaction_id FK|rule_code}"];
+  aml [label="{risk.aml_alerts|aml_alert_id PK|customer_id FK|transaction_id FK|rule_code}"];
+  proc [label="{payments.processor_settlements|processor_settlement_id PK|transaction_reference|amount / status}"];
+  customers -> addresses [label="1:M"];
+  customers -> accounts [label="1:M"];
+  accounts -> cards [label="1:M"];
+  accounts -> tx [label="1:M"];
+  merchants -> tx [label="1:M"];
+  tx -> hist [label="1:M"];
+  tx -> refunds [label="1:M"];
+  tx -> disputes [label="1:M"];
+  customers -> disputes [label="1:M"];
+  customers -> loans [label="1:M"];
+  loans -> loanp [label="1:M"];
+  customers -> fraud [label="1:M"];
+  customers -> aml [label="1:M"];
+  tx -> fraud [label="1:M", style=dashed];
+  tx -> aml [label="1:M", style=dashed];
+  proc -> tx [label="reconcile by business ref", style=dashed, dir=none];
+}

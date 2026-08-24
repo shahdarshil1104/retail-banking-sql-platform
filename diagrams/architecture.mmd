@@ -1,0 +1,10 @@
+flowchart LR
+  A[Business Requirements] --> B[Grain-First Model]
+  B --> C[Normalized OLTP]
+  C --> D[Constraints & Transactions]
+  C --> E[Risk / Audit / Reconciliation]
+  C --> F[Analytical SQL]
+  F --> G[Dimensional Model]
+  D --> H[Tests]
+  E --> H
+  F --> I[Performance Tuning]
